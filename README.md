@@ -16,7 +16,7 @@ Open `http://localhost:3000` for the dashboard and `http://localhost:3000/?view=
 
 Claude's remote custom connector needs a publicly reachable HTTPS deployment; `localhost` is not reachable by Claude's hosted service.
 
-1. Deploy this Node.js app on a host with a persistent writable volume. Configure `DATA_FILE` to point to that volume (for example `/var/data/store.json`).
+1. Deploy this Node.js app on a host with a writable filesystem. For a free Render demo, the filesystem is ephemeral, so incident data is not durable.
 2. In Claude, open **Settings → Connectors → Add custom connector**.
 3. Use your deployment's origin followed by `/mcp`, for example `https://your-app.example.com/mcp`.
 4. Approve the connection, then try: *“Create a major incident for delayed card payments. The team is investigating and will post another update soon.”*
@@ -35,19 +35,20 @@ Tools accept structured data only. They do not call an AI service. Claude does t
 
 ## Deploy on Render
 
-The included [`render.yaml`](./render.yaml) configures the Node web service, `/health` health check, and a persistent disk for incident data. The persistent disk requires a paid Render web-service plan; do not switch to an ephemeral filesystem for the assessment demo if you need incidents to survive restarts.
+The included [`render.yaml`](./render.yaml) configures a free Node web service with a `/health` health check. Free Render services have an ephemeral filesystem, spin down after 15 minutes without traffic, and can take about a minute to wake up. SignalDesk stores demo data in a local JSON file, so incidents can be lost when the service spins down, restarts, or redeploys. This is suitable only for a temporary demo, not production.
 
-1. Put this project in a GitHub repository you control and push the files. Do not commit `data/`, `.env` files, passwords, or API tokens.
-2. In Render, choose **New → Blueprint**, connect your repository, and approve the `render.yaml` settings. Keep the configured persistent disk attached.
-3. Wait until the deployment is healthy, then open the Render service URL. Check `/health`, the dashboard, and `/?view=status`.
-4. In Claude's custom connector settings, add the service URL with `/mcp`, for example `https://your-service.onrender.com/mcp`.
-5. In Claude, create a sample incident; confirm it appears in the dashboard and public page, edit it, and resolve it. Then record the demo.
+1. Push the project to a GitHub repository you control. Do not commit `data/`, `.env` files, passwords, or API tokens.
+2. In Render, choose **New → Web Service** and select the repository. Choose the **Free** plan, set the build command to `npm install`, the start command to `npm start`, and the health check path to `/health`.
+3. If you use **New → Blueprint** instead, the included `render.yaml` also requests the Free plan. If Render still requires billing details for Blueprints, use the direct **Web Service** flow; do not enter payment details just to use the free demo.
+4. Wait for the service to become healthy, then open its URL. Check `/health`, the dashboard, and `/?view=status`.
+5. In Claude's custom connector settings, add the service URL with `/mcp`, for example `https://your-service.onrender.com/mcp`.
+6. In Claude, create a sample incident; confirm it appears in the dashboard and public page, edit it, and resolve it. Keep the service awake during the demo and be prepared to recreate sample data after a restart.
 
 Render and GitHub require accounts controlled by you. Never paste account passwords or secret tokens into chat. If you don't have these accounts, create them yourself and follow their sign-in/authorization prompts. The deployment URL, public status page (`/?view=status`), and MCP endpoint (`/mcp`) share one origin.
 
 ## Deployment and data
 
-The JSON-file store is designed for this single-instance demonstration. Keep one server instance and mount the persistent disk at the configured data path; multiple instances need a shared database instead. Do not use the unauthenticated demo with real customer data: add authentication and authorization in front of dashboard mutations and MCP write tools before inviting external users.
+The JSON-file store is designed for this single-instance demonstration. The free Render setup has no persistent disk, so its data can disappear during normal platform sleep/restarts. For durable data, use a paid service with a persistent disk or move storage to a database. Multiple instances need shared storage. Do not use the unauthenticated demo with real customer data: add authentication and authorization in front of dashboard mutations and MCP write tools before inviting external users.
 
 ## Verify
 
