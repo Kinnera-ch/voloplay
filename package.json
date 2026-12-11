@@ -1,0 +1,14 @@
+{
+  "name": "signaldesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A human-operated status page that Claude can update through MCP",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

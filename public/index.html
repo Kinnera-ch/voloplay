@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Keep customers informed when services wobble. SignalDesk is a human-operated status page that Claude can update through MCP.">
+  <title>SignalDesk — Incident command, made clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="SignalDesk home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>signal<span class="brand-light">desk</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <div class="workspace-switcher">
+        <span class="workspace-avatar">N</span>
+        <span class="workspace-copy"><strong>Northstar</strong><small>Product team</small></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-item" href="#incidents"><span class="nav-icon">◷</span>Incidents<span class="nav-count" id="incident-count">0</span></a>
+        <a class="nav-item" href="#components"><span class="nav-icon">◈</span>Components</a>
+      </nav>
+      <div class="nav-label manage-label">PUBLISH</div>
+      <nav class="navigation" aria-label="Publishing">
+        <a class="nav-item" href="/?view=status" id="public-page-link"><span class="nav-icon">↗</span>Public status page</a>
+        <button class="nav-item nav-button" id="connect-button"><span class="nav-icon mcp-icon">⌘</span>Connect Claude<span class="external-icon">↗</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card">
+          <div class="plan-top"><span class="plan-spark">✳</span><span>BUILT FOR CALM</span></div>
+          <p>Clear updates build trust, even on a tough day.</p>
+          <a href="#how-it-works">See how it works <span>→</span></a>
+        </div>
+        <div class="profile">
+          <div class="profile-avatar">AK</div>
+          <div class="profile-copy"><strong>Alex Kim</strong><small>Owner</small></div>
+          <span class="profile-more">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumbs">Northstar <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="saved-indicator"><i></i> All changes saved</span>
+          <a class="view-page-button" href="/?view=status" id="top-public-link"><span>↗</span> View status page</a>
+          <button class="mobile-menu" aria-label="Open menu">☰</button>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> <span id="today-label"></span></div>
+          <h1>Good evening, Alex <span class="wave">✦</span></h1>
+          <p>Here's what's happening across your services.</p>
+        </div>
+        <button class="primary-button" id="new-incident-button"><span>＋</span> New incident</button>
+      </section>
+
+      <section class="health-banner" id="health-banner">
+        <div class="health-symbol" id="health-symbol">✓</div>
+        <div class="health-copy"><strong id="health-title">All systems operational</strong><span id="health-subtitle">Everything is running smoothly. Nice work, team.</span></div>
+        <a href="/?view=status" class="health-link" id="banner-public-link">View public page <span>↗</span></a>
+      </section>
+
+      <section class="metric-grid" aria-label="Status summary">
+        <article class="metric-card">
+          <div class="metric-header"><span>ACTIVE INCIDENTS</span><span class="metric-icon incident-icon">◷</span></div>
+          <div class="metric-number" id="active-count">0</div>
+          <div class="metric-foot"><span class="metric-status calm-dot"></span><span id="active-caption">No active incidents</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-header"><span>SERVICE HEALTH</span><span class="metric-icon health-icon">◈</span></div>
+          <div class="metric-number"><span id="health-percent">100</span><small>%</small></div>
+          <div class="metric-foot"><span class="metric-status calm-dot"></span><span id="health-count-caption">4 of 4 components operational</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-header"><span>STATUS PAGE</span><span class="metric-icon page-icon">↗</span></div>
+          <div class="metric-number live-number"><span class="live-pulse"></span>Live</div>
+          <div class="metric-foot"><span class="public-url">signaldesk.app/northstar</span><button class="copy-link" id="copy-link" aria-label="Copy public page link">▣</button></div>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel components-panel" id="components">
+          <div class="panel-heading">
+            <div><h2>Service health</h2><p>Current status of your components</p></div>
+            <button class="quiet-button" id="manage-components">Manage <span>→</span></button>
+          </div>
+          <div class="component-list" id="component-list"></div>
+          <div class="panel-footer"><span class="updated-label"><span class="tiny-clock">◷</span> Updated just now</span><a href="/?view=status" class="text-link">View public page ↗</a></div>
+        </section>
+
+        <section class="panel activity-panel" id="incidents">
+          <div class="panel-heading">
+            <div><h2>Recent incidents</h2><p>Stay on top of what needs attention</p></div>
+            <button class="quiet-button" id="all-incidents">All incidents <span>→</span></button>
+          </div>
+          <div class="incident-list" id="incident-list"></div>
+        </section>
+      </div>
+
+      <section class="mcp-callout" id="how-it-works">
+        <div class="callout-art"><div class="callout-ring"></div><span class="callout-spark">✳</span><span class="callout-arrow">↗</span></div>
+        <div class="callout-copy"><span class="callout-kicker">YOUR AI, YOUR WAY</span><h2>Claude handles the words.<br><span>We keep the lights on.</span></h2><p>Ask Claude to post an update. Your team reviews it here, and customers see it instantly. No AI in SignalDesk. No extra tokens to pay for.</p></div>
+        <button class="outline-button" id="callout-connect">Connect Claude <span>→</span></button>
+      </section>
+
+      <footer class="app-footer"><span>SignalDesk <span class="footer-dot">·</span> Made for the moments that matter</span><span><a href="/?view=status">Public status page</a><a href="#how-it-works">How it works</a></span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <dialog class="modal" id="incident-modal">
+    <form method="dialog" class="modal-card" id="incident-form">
+      <div class="modal-header"><div><span class="modal-kicker">INCIDENT COMMAND</span><h2 id="modal-title">Create an incident</h2></div><button class="modal-close" aria-label="Close dialog">×</button></div>
+      <label class="field-label" for="incident-title">Incident title</label>
+      <input id="incident-title" name="title" maxlength="120" placeholder="e.g. Delays processing card payments" required>
+      <label class="field-label" for="incident-summary">Customer-facing update</label>
+      <textarea id="incident-summary" name="summary" rows="3" maxlength="2000" placeholder="What are customers experiencing? What are you doing about it?" required></textarea>
+      <div id="edit-fields" hidden>
+        <div class="form-row">
+          <div class="field-group"><label class="field-label" for="incident-status">Incident status</label><select id="incident-status" name="status"><option value="investigating">Investigating</option><option value="identified">Identified</option><option value="monitoring">Monitoring</option><option value="resolved">Resolved</option></select></div>
+          <div class="field-group"><label class="field-label" for="incident-update">Add timeline update</label><input id="incident-update" name="update" maxlength="2000" placeholder="Optional note for customers"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field-group"><label class="field-label" for="incident-severity">Severity</label><select id="incident-severity" name="severity"><option value="minor">Minor</option><option value="major">Major</option><option value="critical">Critical</option></select></div>
+        <div class="field-group"><span class="field-label">Affected components</span><div class="component-checks" id="component-checks"></div></div>
+      </div>
+      <div class="modal-error" id="modal-error" role="alert"></div>
+      <div class="modal-actions"><button type="button" class="cancel-button" id="cancel-modal">Cancel</button><button type="submit" class="primary-button" id="save-incident">Publish incident <span>↗</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="connect-modal">
+    <div class="modal-card connect-card">
+      <div class="modal-header"><div><span class="modal-kicker">MODEL CONTEXT PROTOCOL</span><h2>Bring Claude to the desk</h2></div><button class="modal-close" aria-label="Close dialog">×</button></div>
+      <p class="connect-intro">Connect SignalDesk as a remote MCP server. Claude can create incidents, post updates, check status, and change component health—using your Claude plan.</p>
+      <div class="connect-step"><span>01</span><div><strong>In Claude, open Settings → Connectors</strong><p>Choose “Add custom connector”.</p></div></div>
+      <div class="connect-step"><span>02</span><div><strong>Paste your server URL</strong><p class="endpoint-code" id="mcp-endpoint">Loading endpoint…</p></div></div>
+      <div class="connect-step"><span>03</span><div><strong>Ask Claude to update your status page</strong><p>Try: “Create a major incident for delayed card payments. The team is investigating.”</p></div></div>
+      <div class="connect-note"><span>ⓘ</span> This demo has no login. Deploy behind your own access controls before using with real customer data.</div>
+      <div class="modal-actions"><button class="cancel-button modal-done">Got it</button><button class="primary-button copy-endpoint">Copy server URL <span>▣</span></button></div>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
