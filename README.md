@@ -70,14 +70,3 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/mcp -ContentType 'appl
 - **First 100 customers:** interview 10 small SaaS operators, recruit 5 as design partners, then share a working status-page demo in founder/SaaS communities and ask incident-management consultants to refer teams. Measure activation (first incident published) and 30-day retention.
 - **Year 1 / Year 3:** frame targets as hypotheses in the pitch, not results. Example: 100 paying workspaces in year one = $1,900 MRR at the proposed price; 1,000 in year three = $19,000 MRR before churn, discounts, and expenses. Explain what distribution and retention assumptions need to hold.
 
-### Five-minute recording outline
-
-Keep the final video below five minutes. Replace the bracketed parts with your real background and evidence—do not claim unverified achievements.
-
-1. **Who you are (0:00–0:45):** “I'm [name], a [background]. I built SignalDesk because small teams need to communicate clearly when an outage happens.”
-2. **Best work (0:45–1:15):** Show one real project and one verifiable number, customer outcome, or technical result. If you do not have a metric, say what you personally shipped and show it.
-3. **Why it wins (1:15–2:15):** Explain that Claude writes; SignalDesk is the durable, editable source of truth customers can visit after the conversation ends.
-4. **Demo (2:15–4:15):** In Claude, create an incident; show it appear in the dashboard and public page; edit its title/update or resolve it; refresh the public page to prove it persists. Keep a backup incident ready in case the connector is slow.
-5. **The money (4:15–5:00):** State the $19/month pricing hypothesis, actual hosting cost, a concrete first-100-customer plan, and clearly labeled year-one/year-three targets.
-
-Record only after the public deployment and Claude connector both work. Share the live app URL, MCP URL plus setup steps, and a video under five minutes as the assignment requests.
